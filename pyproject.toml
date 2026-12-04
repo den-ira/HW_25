@@ -1,0 +1,19 @@
+[project]
+name = "hw-23"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "den-ira", email = "den-ira@mail.ru" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "tabulate>=0.10.0",
+]
+
+[project.scripts]
+hw-23 = "hw_23:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"

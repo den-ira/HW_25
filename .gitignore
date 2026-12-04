@@ -1,0 +1,17 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# Environment variables and secrets
+.env
+
+# Type checking cache
+.mypy_cache/
+
+# Build files
+build/
+dist/
+*.egg-info/
