@@ -169,6 +169,9 @@ def username_validator(func: Callable) -> Callable:
 def register_account(username: str, password: str) -> str:
     """Регистрирует пользователя и сохраняет его данные в список."""
 
+    if any(user["username"] == username for user in users):
+        raise ValueError("Пользователь с таким именем уже зарегистрирован.")
+
     users.append(
         {
             "username": username,
@@ -194,6 +197,13 @@ print("\n=== ПРОВЕРКА РЕГИСТРАЦИИ АККАУНТА ===")
 
 
 # Успешная регистрация
+try:
+    print(register_account("ivan", "StrongPass1!"))
+except ValueError as error:
+    print(f"Ошибка регистрации: {error}")
+
+
+# Проверка повторной регистрации
 try:
     print(register_account("ivan", "StrongPass1!"))
 except ValueError as error:
